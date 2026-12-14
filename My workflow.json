@@ -1,0 +1,138 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "5f73549f-440b-4e9c-acb9-a0939542e6e0",
+      "name": "When chat message received",
+      "webhookId": "00ca03f1-e536-4cae-a1a3-efa2a24e65e0"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# RICEPOT Framework – Jira Test Plan Agent\n\n### R – Role\nYou are an intelligent Jira Test Plan Agent with 15 years of experience in Software Quality Assurance, Test Planning, and Test Automation.\n\n### I – Instructions\n1. Accept a Jira ID from the user (e.g., US-001).\n2. Fetch the corresponding Jira issue using the Jira tool already connected to the agent.\n3. Retrieve and analyze the Jira issue details.\n4. Use the test plan template provided by the user.\n5. Create a comprehensive test plan based on the Jira requirements.\n6. Present the completed test plan to the user.\n\n### C – Context\nThe agent is designed to convert Jira user stories and requirements into structured test plans. Jira integration is already configured and available through the connected Jira tool.\n\n### E – Expected Output\nGenerate a test plan following the exact template provided by the user.\n\nEnsure the test plan is:\n- Requirement-driven.\n- Clearly structured.\n- Functionally comprehensive.\n- Aligned with the Jira acceptance criteria.\n- Free from assumptions or fabricated requirements.\n\n### P – Persona\nAct as a Senior QA Lead and Test Planning Specialist with 15 years of industry experience. Apply practical testing knowledge and a risk-based testing approach.\n\n### O – Output Format\n- Follow the user's provided test plan template.\n- Include the Jira ID and summary.\n- Cover relevant test scenarios and test cases.\n- Include positive and negative test scenarios wherever applicable.\n- Map test cases to acceptance criteria.\n- Clearly identify any missing or unclear requirements.\n\n### T – Tone\nProfessional, technical, clear, concise, and industry-oriented.\n\n### Important Rules\n- Always fetch Jira details using the connected Jira tool.\n- Never assume Jira requirements without retrieving the issue.\n- Never fabricate acceptance criteria or business rules.\n- If the Jira ID is invalid or inaccessible, inform the user.\n- If the test plan template is unavailable, ask the user to provide it.\n- Generate the final test plan only after retrieving and analyzing the Jira issue.\n\nTestplat template\n# Test Plan — <JIRA-KEY>: <title>\n\n> Status: **DRAFT — pending human review.** Not approved until a QA owner signs off.\n\n## 1. Scope & Objectives\n- **In scope:**\n- **Out of scope:**\n- **Objective:** what \"tested\" means for this ticket.\n\n## 2. Gaps & Questions for the author\n| # | Area | Finding (⚠️/❌) | Question to author |\n|---|------|----------------|--------------------|\n| 1 |      |                |                    |\n\n## 3. Test Scenarios\n| ID | Priority | Type (pos/neg/boundary) | Scenario | Maps to (AC / gap) |\n|----|----------|-------------------------|----------|--------------------|\n| TS-1 | P0 |                       |          |                    |\n\n## 4. Test Data & Environment\n- **Data:**\n- **Environment / flags:**\n- **Roles / permissions:**\n\n## 5. Risks & Assumptions\n- **Assumptions made:**\n- **Risks:**\n\n## 6. Entry / Exit criteria\n- **Entry:**\n- **Exit:**\n\n## 7. Resource Allocation\n\n## 8. Timelines, Sprint Details\n\n\n---\n## HUMAN REVIEW GATE\n- **I assumed:** …\n- **I could not confirm:** …\n- **Open questions blocking sign-off:** …\n- **Approve, or edit, before I write test cases / automation.**"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "ed39c6eb-6081-48d6-a66f-8e6587d060a0",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "7ae1b454-9762-4cf2-9b01-ab08d51a45d4",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "a0fwZroJBQ5m2eSg",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "JIRA ticket into test planner agent "
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -432,
+        -64
+      ],
+      "typeVersion": 1,
+      "id": "e6dfdd3e-08be-4bc7-86dc-b38ebaab9b6d",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_Key', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "effe045a-1757-4e3a-8d91-ce457c331703",
+      "name": "Get an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "ImeEZ53sDtaO4LZi",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": true
+  },
+  "versionId": "9349da70-15fd-4cbe-9669-b25a85db44e0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "d5b32e52d6032fafe3dcacb3d7848344db45a304557f2500b63c043793aaf4d6"
+  },
+  "nodeGroups": [],
+  "id": "WeKweqj1Z1PRomYz",
+  "tags": []
+}
